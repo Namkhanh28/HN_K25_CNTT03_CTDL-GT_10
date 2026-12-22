@@ -4,7 +4,6 @@ Máy đến trước được kiểm tra trước. Mỗi phần tử trong hàng
 LinkedQueue lưu dữ liệu bằng các Node nối nhau (head, tail); không dùng list hay collections.deque bên trong.
 """
 
-
 class Node:
     def __init__(self, value, next=None):
         self.value = value
@@ -38,22 +37,52 @@ class LinkedQueue:
 
     def enqueue(self, value):
         """Thêm value vào cuối hàng trong O(1)."""
-        # HOAN_THIEN
-        pass
+        new_node = Node(value)
+        if self.head is None:
+            self.head = new_node
+            self.tail = new_node
+        else:
+            self.tail.next = new_node
+            self.tail = new_node
+        self._size += 1
 
     def dequeue(self):
         """Lấy và trả về giá trị ở đầu hàng trong O(1). Hàng rỗng báo IndexError("hàng đợi rỗng")
         (gọi self.peek() hoặc chép dòng raise trong peek() đều được)."""
-        # HOAN_THIEN
-        pass
+        if self.head is None:
+            raise IndexError("hàng đợi rỗng")
+
+        value = self.head.value
+        self.head = self.head.next
+
+        if self.head is None:
+            self.tail = None
+
+        self._size -= 1
+        return value
 
     def size(self):
-        """Trả về số phần tử trong hàng, O(1)."""
-        # HOAN_THIEN
-        pass
+        return self._size
 
     def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Máy có mã bảo hành value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        pass
+        if self.head is None:
+            return False
+        if self.head.value == value:
+            self.head = self.head.next
+            if self.head is None:
+                self.tail = None
+            self._size -= 1
+            return True
+        current = self.head
+        while current.next is not None:
+            if current.next.value == value:
+                if current.next is self.tail:
+                    self.tail = current
+                current.next = current.next.next
+                self._size -= 1
+                return True
+            current = current.next
+        return False
+        
